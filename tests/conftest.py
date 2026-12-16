@@ -12,6 +12,15 @@ authorisation, validation and error mapping, all of which live above the S3 clie
 import base64
 import json
 import os
+import sys
+from pathlib import Path
+
+# The application modules live in the repository root. `pytest.ini` puts that root on
+# sys.path through `pythonpath`; this line makes the suite independent of how pytest was
+# invoked. It matters because the `pytest` console script does not add the current
+# directory to sys.path while `python -m pytest` does, and that difference once turned
+# CI red on `import main` while every local run was green.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 TEST_PASSWORD = "correct battery horse"
 

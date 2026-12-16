@@ -27,6 +27,7 @@ Dockerfile
 docker-compose.yml
 README.md
 LICENSE
+pytest.ini
 requirements-dev.txt
 ruff.toml
 tests

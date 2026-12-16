@@ -248,6 +248,7 @@ one of them is a security control.
 | `requirements.txt` | runtime dependencies only — what the image installs |
 | `requirements-dev.txt` | adds test/lint tooling on top; never installed into the image |
 | `ruff.toml` | linter configuration (rule sets, Python version). `ruff check .` must pass before an image is published |
+| `pytest.ini` | puts the repository root on `sys.path` and points at `tests/`. Needed because `pytest` and `python -m pytest` differ: only the latter adds the current directory, so CI (`pytest`) used to fail on `import main` while local runs passed |
 | `.dockerignore` | keeps `.env`, `log/`, `tests/`, `.idea/` out of the image. **This is the control that stopped live S3 credentials being published inside the image** |
 | `.github/dependabot.yml` | weekly PRs for pip / Actions / base-image updates. Optional — delete it to bump versions by hand |
 | `.github/workflows/ghcr_build_and_publish.yml` | CI: ruff + pytest, then build and publish |
