@@ -7,6 +7,6 @@
 sanic-testing~=24.6
 # ReusableClient talks to a real socket through httpx; sanic-testing does not declare
 # it, so the test suite has to.
-httpx~=0.28
+httpx~=0.29
 pytest~=9.2
 ruff~=0.17.7
