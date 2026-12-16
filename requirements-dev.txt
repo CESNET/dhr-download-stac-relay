@@ -1,0 +1,12 @@
+# Development / CI only. Kept separate from requirements.txt so the runtime image
+# stays free of test tooling.
+-r requirements.txt
+
+# sanic-testing has had no release newer than 24.6.0; it works with Sanic 25.x but
+# the pin must not claim a version that does not exist on PyPI.
+sanic-testing~=24.6
+# ReusableClient talks to a real socket through httpx; sanic-testing does not declare
+# it, so the test suite has to.
+httpx~=0.28
+pytest~=9.2
+ruff~=0.17.7

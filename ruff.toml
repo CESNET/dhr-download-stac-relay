@@ -1,0 +1,15 @@
+line-length = 100
+target-version = "py312"
+
+[lint]
+select = [
+    "E4",   # imports
+    "E7",   # statements
+    "E9",   # runtime errors
+    "F",    # pyflakes
+    "I",    # import order
+    "B",    # bugbear (caught the `return <Exception>` and f-string bugs here)
+    "UP",   # modernisation
+    "G",    # logging format (G004 rejects f-strings in log calls: lazy %s only)
+    "LOG",  # logging-specific gotchas
+]
