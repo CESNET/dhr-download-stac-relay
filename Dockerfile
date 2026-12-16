@@ -2,7 +2,7 @@
 #
 # Note: configuration is expected from the environment (K8s env / docker-compose
 # env_file). The local .env is excluded by .dockerignore and must never be baked in.
-FROM python:3.12-slim
+FROM python:3.15-slim
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
