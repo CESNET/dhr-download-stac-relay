@@ -1,9 +1,23 @@
 services:
   dhr-download-stac-relay:
+    # Published by .github/workflows/ghcr_build_and_publish.yml.
+    # `edge` tracks main; pin an explicit release for anything that matters,
+    # e.g. ghcr.io/cesnet/dhr-download-stac-relay:1.0.0
+    # The cesnet namespace only exists once the first release is published;
+    # until then uncomment `build: ./` below.
+    image: ghcr.io/cesnet/dhr-download-stac-relay:edge
     # build: ./
-    image: ghcr.io/matejkaj-cesnet/dhr-download-stac-relay:latest
     ports:
       - "8080:8080"
+    # Configuration lives in .env, which is never copied into the image.
     env_file:
       - .env
+    environment:
+      # Keep writing on-disk logs when run by docker compose. Kubernetes deployments
+      # leave this off and let the platform collect stdout and rotate logs.
+      LOGGER__LOG_TO_FILE: "true"
+    volumes:
+      # The container runs as uid 10001, so make sure ./log is writable by it:
+      #   sudo chown -R 10001:10001 log
+      - ./log:/app/log
     restart: unless-stopped
