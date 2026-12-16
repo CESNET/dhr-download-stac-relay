@@ -4,3 +4,5 @@ __pycache__
 log
 .env
 .dockerconfigjson
+.pytest_cache
+.ruff_cache

@@ -1,0 +1,32 @@
+# Never ship local configuration or local state in the image.
+# COPY is currently limited to *.py, but this file is the guarantee that holds when
+# someone broadens it again.
+.env
+.env.*
+!.env_example
+
+# VCS / IDE
+.git
+.github
+.idea
+.vscode
+
+# Python artefacts
+__pycache__
+*.py[cod]
+.venv
+venv
+.pytest_cache
+.ruff_cache
+
+# Local state
+log
+
+# Not needed at runtime
+Dockerfile
+docker-compose.yml
+README.md
+LICENSE
+requirements-dev.txt
+ruff.toml
+tests
