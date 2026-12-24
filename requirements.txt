@@ -10,7 +10,7 @@
 # boto3 and botocore must stay on the same minor release - boto3 pins botocore to its
 # own version, so bump them together.
 
-boto3~=1.45.1
+boto3~=1.45.5
 botocore~=1.45.1
 python-dotenv~=1.2.4
 sanic~=25.12.1
