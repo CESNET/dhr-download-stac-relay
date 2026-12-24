@@ -9,4 +9,4 @@ sanic-testing~=24.6
 # it, so the test suite has to.
 httpx~=0.28
 pytest~=9.2
-ruff~=0.17.7
+ruff~=0.17.8
